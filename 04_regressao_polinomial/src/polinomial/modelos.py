@@ -4,6 +4,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import GridSearchCV, KFold, cross_validate
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from threadpoolctl import threadpool_limits
 
 from .utils import organiza_resultados
 
@@ -25,11 +26,14 @@ def treinar_e_validar_modelo_polinomial(
     """Retorna R² e erros negativos no formato padrão do cross_validate."""
     modelo = construir_pipeline_polinomial(grau=grau, regressor=regressor)
     cv = KFold(n_splits=n_splits, shuffle=True, random_state=random_state)
-    return cross_validate(
-        modelo, X, y, cv=cv,
-        scoring=["r2", "neg_mean_absolute_error", "neg_root_mean_squared_error"],
-        error_score="raise",
-    )
+    with threadpool_limits(limits=2):
+        return cross_validate(
+            modelo, X, y, cv=cv,
+            scoring=["r2", "neg_mean_absolute_error", "neg_root_mean_squared_error"],
+            error_score="raise",
+            n_jobs=1,
+            pre_dispatch=1,
+        )
 
 
 def construir_pipeline_modelo_regressao(
@@ -54,11 +58,14 @@ def treinar_e_validar_modelo_regressao(
         regressor, preprocessor, target_transformer,
     )
     cv = KFold(n_splits=n_splits, shuffle=True, random_state=random_state)
-    return cross_validate(
-        modelo, X, y, cv=cv,
-        scoring=["r2", "neg_mean_absolute_error", "neg_root_mean_squared_error"],
-        error_score="raise",
-    )
+    with threadpool_limits(limits=2):
+        return cross_validate(
+            modelo, X, y, cv=cv,
+            scoring=["r2", "neg_mean_absolute_error", "neg_root_mean_squared_error"],
+            error_score="raise",
+            n_jobs=1,
+            pre_dispatch=1,
+        )
 
 
 def grid_search_cv_regressor(
@@ -73,6 +80,7 @@ def grid_search_cv_regressor(
     return GridSearchCV(
         modelo, param_grid=param_grid, cv=cv,
         scoring=["r2", "neg_mean_absolute_error", "neg_root_mean_squared_error"],
-        refit="neg_root_mean_squared_error", n_jobs=-1,
+        refit="neg_root_mean_squared_error", n_jobs=1,
         return_train_score=return_train_score, verbose=1, error_score="raise",
+        pre_dispatch=1,
     )

@@ -3,6 +3,7 @@ import pandas as pd
 from sklearn.compose import TransformedTargetRegressor
 from sklearn.model_selection import KFold, cross_validate
 from sklearn.pipeline import Pipeline
+from threadpoolctl import threadpool_limits
 
 RANDOM_STATE = 42
 
@@ -23,17 +24,20 @@ def treinar_e_validar_modelo_regressao(
 
     kf = KFold(n_splits=n_splits, shuffle=True, random_state=random_state)
 
-    scores = cross_validate(
-        model,
-        X,
-        y,
-        cv=kf,
-        scoring=[
-            "r2",
-            "neg_mean_absolute_error",
-            "neg_root_mean_squared_error",
-        ],
-    )
+    with threadpool_limits(limits=2):
+        scores = cross_validate(
+            model,
+            X,
+            y,
+            cv=kf,
+            scoring=[
+                "r2",
+                "neg_mean_absolute_error",
+                "neg_root_mean_squared_error",
+            ],
+            n_jobs=1,
+            pre_dispatch=1,
+        )
 
     return scores
 
