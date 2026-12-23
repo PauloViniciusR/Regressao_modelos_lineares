@@ -1,5 +1,6 @@
 # Este projeto
-/dados/
+/dados/*
+!/dados/condados_app.parquet
 
 # Mac OS-specific storage files
 .DS_Store

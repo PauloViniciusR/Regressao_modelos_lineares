@@ -14,3 +14,6 @@ dependencies:
   - folium=0.17.0
   - ipympl
   - ipykernel
+  - pip
+  - pip:
+      - streamlit==1.37.1

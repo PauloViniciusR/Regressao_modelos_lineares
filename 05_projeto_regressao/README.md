@@ -6,6 +6,29 @@ para alunos iniciantes em ciência de dados de meus cursos e mentorias.
 
 Inspiração: [Cookiecutter Data Science](https://drivendata.github.io/cookiecutter-data-science/)
 
+## Aplicativo Streamlit
+
+Primeira versão do aplicativo de previsão do valor mediano das casas na Califórnia. A interface usa o modelo Ridge treinado no notebook `4.3_ridge.ipynb` e os dados dos condados preparados em `03_geo_pandas.ipynb`.
+
+Na raiz do repositório, execute:
+
+```bash
+conda activate machine_learn
+streamlit run 05_projeto_regressao/app.py
+```
+
+Após selecionar o condado, é possível ajustar a renda mediana e a idade das casas e solicitar uma estimativa. As demais variáveis usam os valores de referência do condado. O ambiente compartilhado está definido no `environment.yml` da raiz.
+
+### Publicação na web
+
+O aplicativo utiliza o modelo versionado em `modelos/` e a base compacta `dados/condados_app.parquet`. Para atualizar essa base após executar os notebooks, rode na raiz do repositório:
+
+```bash
+python 05_projeto_regressao/preparar_dados_app.py
+```
+
+No Streamlit Community Cloud, selecione o repositório, a branch `main`, o arquivo `05_projeto_regressao/app.py` e Python 3.12. As dependências estão fixadas em `05_projeto_regressao/requirements.txt`.
+
 Clique no botão **Use this template** para criar um novo repositório com base neste modelo.
 
 ## Organização do projeto

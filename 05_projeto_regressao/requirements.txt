@@ -1,0 +1,14 @@
+streamlit==1.37.1
+pandas==2.2.2
+numpy==1.26.4
+scipy==1.17.1
+scikit-learn==1.5.1
+joblib==1.5.3
+threadpoolctl==3.5.0
+pyarrow==17.0.0
+geopandas==1.0.1
+shapely==2.1.2
+pyproj==3.7.2
+pyogrio==0.10.0
+folium==0.17.0
+branca==0.8.1
