@@ -94,7 +94,6 @@ with aba_previsao:
             step=100,
             key=f"renda_{nome}",
         )
-        st.caption("Metade das rendas da região fica abaixo desse valor e metade acima.")
         idade = st.slider(
             "Idade típica das casas (anos)",
             min_value=1.0,
@@ -103,12 +102,14 @@ with aba_previsao:
             step=0.5,
             key=f"idade_{nome}",
         )
-        st.caption("Metade das casas da região é mais antiga e metade mais recente que essa idade.")
-        st.caption(
-            "Para os demais dados, usamos valores de referência do condado: "
-            "localização, proximidade do oceano, população e quantidade de "
-            "domicílios, cômodos e quartos."
-        )
+        with st.expander("Como funciona a previsão?"):
+            st.write(
+                "Escolha um condado para ver a renda das famílias e a idade das casas "
+                "usadas como ponto de partida. Experimente aumentar a idade das casas "
+                "e clicar em **Fazer previsão**. Com os dados de 1990, o aplicativo "
+                "estima quanto as casas costumavam valer nesse cenário. A localização "
+                "e a população continuam sendo as do condado escolhido."
+            )
 
     with coluna_mapa:
         st.subheader("Localização do condado")
@@ -122,10 +123,7 @@ with aba_previsao:
             previsao = float(modelo.predict(entrada)[0])
         valor = f"{previsao:,.2f}".replace(",", "_").replace(".", ",").replace("_", ".")
         st.metric("Valor típico estimado das casas", f"US$ {valor}")
-        st.caption(
-            "Estimativa do valor que divide os preços das casas da região ao meio, "
-            "não do preço de um imóvel específico."
-        )
+        st.caption("Estimativa para a região, não para um imóvel específico.")
 
     st.caption("A estimativa retrata os preços de 1990 e serve para comparar regiões.")
 
@@ -145,6 +143,7 @@ with aba_sobre:
     tratadas.metric("Registros usados no treino", "17.564")
     regioes.metric("Condados no mapa", len(condados))
 
+    st.divider()
     st.subheader("Como preparamos os dados?")
     st.markdown("""
     Retiramos registros incompletos, valores extremos e dois casos de ilhas
@@ -156,6 +155,7 @@ with aba_sobre:
     região e pode ajustar a renda e a idade das casas para simular outros cenários.
     """)
 
+    st.divider()
     st.subheader("Qual modelo chegou mais perto dos valores reais?")
     st.markdown("""
     Dividimos os dados em cinco partes. A cada rodada, os modelos aprenderam
