@@ -87,22 +87,28 @@ with aba_previsao:
         condado = condados.loc[condados["name"] == nome].iloc[0]
 
         renda = st.slider(
-            "Renda mediana (US$)",
+            "Renda típica das famílias (US$)",
             min_value=5_000,
             max_value=106_000,
             value=int(round(float(condado["median_income"]) * 10_000)),
             step=100,
             key=f"renda_{nome}",
         )
+        st.caption("Metade das rendas da região fica abaixo desse valor e metade acima.")
         idade = st.slider(
-            "Idade mediana das casas (anos)",
+            "Idade típica das casas (anos)",
             min_value=1.0,
             max_value=51.0,
             value=float(condado["housing_median_age"]),
             step=0.5,
             key=f"idade_{nome}",
         )
-        st.caption("Para os outros dados, usamos o perfil típico do condado escolhido.")
+        st.caption("Metade das casas da região é mais antiga e metade mais recente que essa idade.")
+        st.caption(
+            "Para os demais dados, usamos valores de referência do condado: "
+            "localização, proximidade do oceano, população e quantidade de "
+            "domicílios, cômodos e quartos."
+        )
 
     with coluna_mapa:
         st.subheader("Localização do condado")
@@ -115,7 +121,11 @@ with aba_previsao:
         with threadpool_limits(limits=2):
             previsao = float(modelo.predict(entrada)[0])
         valor = f"{previsao:,.2f}".replace(",", "_").replace(".", ",").replace("_", ".")
-        st.metric("Valor mediano estimado das casas", f"US$ {valor}")
+        st.metric("Valor típico estimado das casas", f"US$ {valor}")
+        st.caption(
+            "Estimativa do valor que divide os preços das casas da região ao meio, "
+            "não do preço de um imóvel específico."
+        )
 
     st.caption("A estimativa retrata os preços de 1990 e serve para comparar regiões.")
 
@@ -123,8 +133,8 @@ with aba_sobre:
     st.subheader("O que o aplicativo estima?")
     st.markdown("""
     Usamos [dados da Califórnia](https://www.kaggle.com/datasets/camnugent/california-housing-prices/data)
-    do censo de 1990 para estimar o **valor mediano das casas de uma região**.
-    A mediana é o valor que fica no meio quando colocamos os preços em ordem.
+    do censo de 1990 para estimar o **valor típico das casas de uma região**:
+    metade das casas tem preço menor e metade tem preço maior.
 
     Cada registro reúne informações de uma pequena área, como a renda dos
     moradores, a idade das casas e a proximidade do litoral.
