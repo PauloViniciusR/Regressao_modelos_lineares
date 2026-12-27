@@ -16,3 +16,7 @@ venv/
 .ruff_cache/
 .DS_Store
 Thumbs.db
+
+# PDFs de estudo locais
+/output/pdf/guia_regressao_linear_martech.pdf
+/output/pdf/resumo_modelos_regressao_linear.pdf
